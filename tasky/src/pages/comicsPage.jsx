@@ -1,17 +1,17 @@
-import Task from '../components/Task';
-import AddTaskForm from '../components/Form';
+import Comic from '../components/Comic';
+import AddComicForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
+import { getComics, addComic, deleteComic, updateComic } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
-function TasksPage() {
+function ComicsPage() {
 
-  const [taskState, setTaskState] = useState({ tasks: [] });
+  const [comicState, setComicState] = useState({ comics: [] });
 
   useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
+    getComics().then(comics => {
+      setComicState({ comics: comics });
     });
   }, []);
 
@@ -24,19 +24,19 @@ function TasksPage() {
 
   //console.log(formState);
 
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    tasks[taskIndex].done = !tasks[taskIndex].done;
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
+  const doneHandler = (ComicIndex) => {
+    const Comics = [...ComicState.Comics];
+    Comics[ComicIndex].done = !Comics[ComicIndex].done;
+    updateComic(Comics[ComicIndex]);
+    setComicState({ Comics });
   }
 
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    const id = tasks[taskIndex]._id;
-    tasks.splice(taskIndex, 1);
-    deleteTask(id);
-    setTaskState({ tasks });
+  const deleteHandler = (ComicIndex) => {
+    const Comics = [...ComicState.Comics];
+    const id = Comics[ComicIndex]._id;
+    Comics.splice(ComicIndex, 1);
+    deleteComic(id);
+    setComicState({ Comics });
   }
 
   const formChangeHandler = (event) => {
@@ -63,16 +63,16 @@ function TasksPage() {
 
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const tasks = taskState.tasks ? [...taskState.tasks] : [];
+    const Comics = ComicState.Comics ? [...ComicState.Comics] : [];
     const form = { ...formState };
-    const newTask = await addTask(form);
-    tasks.push(newTask);
-    setTaskState({ tasks });
+    const newComic = await addComic(form);
+    Comics.push(newComic);
+    setComicState({ Comics });
   }
 
   return (
     <>
-      {/* Task Card Grid */}
+      {/* Comic Card Grid */}
       <Container maxWidth="md" component="main">
         <Grid
           container
@@ -81,23 +81,23 @@ function TasksPage() {
             justifyContent: "center"
           }}
         >
-          {taskState.tasks.map((task, index) => (
-            <Task
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              done={task.done}
-              priority={task.priority}
-              key={task._id}
+          {ComicState.Comics.map((Comic, index) => (
+            <Comic
+              title={Comic.title}
+              description={Comic.description}
+              deadline={Comic.deadline}
+              done={Comic.done}
+              priority={Comic.priority}
+              key={Comic._id}
               markDone={() => doneHandler(index)}
-              deleteTask={() => deleteHandler(index)}
+              deleteComic={() => deleteHandler(index)}
             />
           ))}
         </Grid>
       </Container>
-      {/* End Task Card Grid */}
+      {/* End Comic Card Grid */}
 
-      {/* Footer - Add Task Form */}
+      {/* Footer - Add Comic Form */}
       <Container
         component="footer"
         sx={{
@@ -109,7 +109,7 @@ function TasksPage() {
         <Grid container sx={{
           justifyContent: "center"
         }}>
-          <AddTaskForm
+          <AddComicForm
             submit={formSubmitHandler}
             change={formChangeHandler}
           />
@@ -121,4 +121,4 @@ function TasksPage() {
   );
 }
 
-export default TasksPage;
+export default ComicsPage;
