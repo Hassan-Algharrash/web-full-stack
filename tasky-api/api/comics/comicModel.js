@@ -16,4 +16,4 @@ const ComicSchema = new Schema({
 });
 
 
-export default mongoose.model('Comic', TaskSchema);
+export default mongoose.model('Comic', ComicSchema);
