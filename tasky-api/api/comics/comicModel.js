@@ -9,6 +9,7 @@ const ComicSchema = new Schema({
   writer: { type: String, required: true },
   genre: {type: String, required: true },
   releaseYear: {type: Number, required: true},
+  read: { type: Boolean, default: false },
   userId: {
         type: Schema.Types.ObjectId,
         ref: 'User'

@@ -17,26 +17,28 @@ function ComicsPage() {
 
   const [formState, setFormState] = useState({
     title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    issueNumber: "",
+    publisher: "",
+    writer: "",
+    genre: "",
+    releaseYear: ""
   });
 
   //console.log(formState);
 
-  const doneHandler = (ComicIndex) => {
-    const Comics = [...ComicState.Comics];
-    Comics[ComicIndex].done = !Comics[ComicIndex].done;
-    updateComic(Comics[ComicIndex]);
-    setComicState({ Comics });
+  const readHandler = (comicIndex) => {
+    const comics = [...comicState.comics];
+    comics[comicIndex].read = !comics[comicIndex].read;
+    updateComic(comics[comicIndex]);
+    setComicState({ comics });
   }
 
-  const deleteHandler = (ComicIndex) => {
-    const Comics = [...ComicState.Comics];
-    const id = Comics[ComicIndex]._id;
-    Comics.splice(ComicIndex, 1);
+  const deleteHandler = (comicIndex) => {
+    const comics = [...comicState.comics];
+    const id = comics[comicIndex]._id;
+    comics.splice(comicIndex, 1);
     deleteComic(id);
-    setComicState({ Comics });
+    setComicState({ comics });
   }
 
   const formChangeHandler = (event) => {
@@ -46,14 +48,20 @@ function ComicsPage() {
       case "title":
         form.title = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
+      case "issueNumber":
+        form.issueNumber = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
+      case "publisher":
+        form.publisher = event.target.value;
         break;
-      case "priority":
-        form.priority = event.target.value;
+      case "writer":
+        form.writer = event.target.value;
+        break;
+      case "genre":
+        form.genre = event.target.value;
+        break;
+      case "releaseYear":
+        form.releaseYear = event.target.value;
         break;
       default:
         form = formState;
@@ -63,11 +71,11 @@ function ComicsPage() {
 
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const Comics = ComicState.Comics ? [...ComicState.Comics] : [];
+    const comics = comicState.comics ? [...comicState.comics] : [];
     const form = { ...formState };
     const newComic = await addComic(form);
-    Comics.push(newComic);
-    setComicState({ Comics });
+    comics.push(newComic);
+    setComicState({ comics });
   }
 
   return (
@@ -81,15 +89,17 @@ function ComicsPage() {
             justifyContent: "center"
           }}
         >
-          {ComicState.Comics.map((Comic, index) => (
+          {comicState.comics.map((comic, index) => (
             <Comic
-              title={Comic.title}
-              description={Comic.description}
-              deadline={Comic.deadline}
-              done={Comic.done}
-              priority={Comic.priority}
-              key={Comic._id}
-              markDone={() => doneHandler(index)}
+              title={comic.title}
+              issueNumber={comic.issueNumber}
+              publisher={comic.publisher}
+              writer={comic.writer}
+              genre={comic.genre}
+              releaseYear={comic.releaseYear}
+              read={comic.read}
+              key={comic._id}
+              markRead={() => readHandler(index)}
               deleteComic={() => deleteHandler(index)}
             />
           ))}

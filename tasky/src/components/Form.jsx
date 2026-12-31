@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 
 
-const AddTaskForm = (props) => {
+const AddComicForm = (props) => {
 
     return (
         <Box
@@ -19,7 +19,7 @@ const AddTaskForm = (props) => {
                     required
                     id="outlined-required"
                     name="title"
-                    label="Task Title"
+                    label="Comic Title"
                     slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 />
@@ -28,10 +28,10 @@ const AddTaskForm = (props) => {
             <div>
                 <TextField
                     required
-                    name="deadline"
-                    label="Deadline"
+                    name="issueNumber"
+                    label="Issue Number"
                     slotProps={{ inputLabel: { shrink: true } }}
-                    type="date"
+                    type="number"
                     onChange={(event) => props.change(event)}
                 />
             </div>
@@ -40,26 +40,46 @@ const AddTaskForm = (props) => {
                 <TextField
                     required
                     select
-                    name="priority"
-                    label="Priority"
-                    defaultValue={"Low"}
+                    name="publisher"
+                    label="Publisher"
+                    defaultValue={""}
                     slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 >
-                    <MenuItem key={"Low"} value={"Low"}> Low </MenuItem>
-                    <MenuItem key={"Medium"} value={"Medium"}> Medium </MenuItem>
-                    <MenuItem key={"High"} value={"High"}> High </MenuItem>
+                    <MenuItem key={"Marvel"} value={"Marvel"}> Marvel </MenuItem>
+                    <MenuItem key={"DC"} value={"DC"}> DC </MenuItem>
+                    <MenuItem key={"Image"} value={"Image"}> Image </MenuItem>
+                    <MenuItem key={"Dark Horse"} value={"Dark Horse"}> Dark Horse </MenuItem>
                 </TextField>
             </div>
 
             <div>
                 <TextField
-                    name="description"
-                    id="outlined-multiline-static"
-                    label="Task Details"
+                    required
+                    name="writer"
+                    label="Writer"
                     slotProps={{ inputLabel: { shrink: true } }}
-                    multiline
-                    rows={4}
+                    onChange={(event) => props.change(event)}
+                />
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    name="genre"
+                    label="Genre"
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    onChange={(event) => props.change(event)}
+                />
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    name="releaseYear"
+                    label="Release Year"
+                    type="number"
+                    slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 />
             </div>
@@ -75,7 +95,7 @@ const AddTaskForm = (props) => {
                         width: '95%'
                     }}
                 >
-                    Add Task
+                    Add Comic
                 </Button>
             </div>
         </Box>
@@ -83,4 +103,4 @@ const AddTaskForm = (props) => {
     )
 };
 
-export default AddTaskForm;
+export default AddComicForm;

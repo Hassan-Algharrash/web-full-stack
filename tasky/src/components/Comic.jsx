@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 
-const Task = (props) => {
+const Comic = (props) => {
 
     return (
         <Grid
@@ -17,7 +17,7 @@ const Task = (props) => {
         >
             <Card
                 sx={{
-                    backgroundColor: props.done ? 'lightgrey' : 'lightblue',
+                    backgroundColor: props.read ? 'lightgrey' : 'lightblue',
                     padding: '20px'
                 }}
             >
@@ -44,7 +44,7 @@ const Task = (props) => {
                             variant="subtitle2"
                             color="text.primary"
                         >
-                            Due: {props.deadline}
+                            Issue # {props.issueNumber}
                         </Typography>
                     </Box>
 
@@ -57,11 +57,10 @@ const Task = (props) => {
                         }}
                     >
                         <Chip
-                            label={props.priority}
+                            label={props.publisher}
                             sx={{
                                 backgroundColor: 
-                                    props.priority === "Low" ? 'green' :
-                                    props.priority === "Medium" ? 'goldenrod' : 'red'
+                                    'lightgrey'
                             }}
                         />
                     </Box>
@@ -72,7 +71,13 @@ const Task = (props) => {
                         align="center"
                         sx={{ fontStyle: 'italic' }}
                     >
-                        {props.description}
+                    <>
+                      Writer: {props.writer}
+                      <br />
+                      Genre: {props.genre}
+                      <br />
+                      Release Year: {props.releaseYear}
+                    </>
                     </Typography>
                 </CardContent>
 
@@ -86,16 +91,16 @@ const Task = (props) => {
                         variant="contained"
                         size="small"
                         color="success"
-                        onClick={props.markDone}
+                        onClick={props.markRead}
                     >
-                        Done
+                        {props.read ? 'Unread' : 'Read'}
                     </Button>
 
                     <Button
                         variant="contained"
                         size="small"
                         color="error"
-                        onClick={props.deleteTask}
+                        onClick={props.deleteComic}
                     >
                         Delete
                     </Button>
@@ -107,4 +112,4 @@ const Task = (props) => {
 
 }
 
-export default Task;
+export default Comic;
