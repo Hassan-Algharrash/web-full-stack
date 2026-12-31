@@ -18,6 +18,17 @@ router.get('/user/:uid', async (req, res) => {
     res.status(200).json(comics);
 });
 
+// get a specific comic from its id
+router.get('/:uid', asyncHandler(async (req, res) => {
+    const comic = await Comic.findOne({_id: `${req.params.uid}`, userId: `${req.user._id}`});
+
+    if (comic) {
+        res.status(200).json(comic);
+    } else {
+        res.status(404).json({code: 404, msg: 'Comic not found'})
+    }
+}));
+
 
 // create a comic
 router.post('/', asyncHandler(async (req, res) => {
