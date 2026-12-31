@@ -5,7 +5,14 @@ export const AuthContext = createContext(null); //eslint-disable-line
 
 const AuthContextProvider = (props) => {
   const existingToken = localStorage.getItem("token");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => 
+  {
+  if (existingToken) {
+    return true;
+  } else {
+    return false;
+  }
+  });
   const [authToken, setAuthToken] = useState(existingToken); //eslint-disable-line
   const [userName, setUserName] = useState("");
 
@@ -31,7 +38,10 @@ const AuthContextProvider = (props) => {
   };
 
   const signout = () => {
-    setTimeout(() => setIsAuthenticated(false), 100);
+    localStorage.removeItem("token");
+    setAuthToken(null);
+    setIsAuthenticated(false);
+    setUserName("");
   }
 
   return (

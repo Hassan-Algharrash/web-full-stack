@@ -17,7 +17,7 @@ const Header = () => {
             to="/"
             sx={{ color: "inherit", textDecoration: "none", fontWeight: "bold" }}
           >
-            Tasky
+            Comic World
           </Typography>
 
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
