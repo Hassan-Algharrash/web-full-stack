@@ -1,12 +1,12 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router";
-import Header from "./components/SiteHeader";
-import LoginPage from "./pages/loginPage";
-import SignupPage from "./pages/signupPage";
-import ComicsPage from "./pages/comicsPage";
-import StartPage from "./pages/startPage";
-import ProfilePage from "./pages/profilePage";
-import AuthContextProvider from "./contexts/authContext";
-import ProtectedRoutes from "./protectedRoutes";
+import Header from "./components/SiteHeader.jsx";
+import LoginPage from "./pages/loginPage.jsx";
+import SignupPage from "./pages/signupPage.jsx";
+import ComicsPage from "./pages/comicsPage.jsx";
+import StartPage from "./pages/startPage.jsx";
+import ProfilePage from "./pages/profilePage.jsx";
+import AuthContextProvider from "./contexts/authContext.jsx";
+import ProtectedRoutes from "./protectedRoutes.jsx";
 import ComicDetailsPage from "./pages/comicDetailsPage.jsx";
 import './App.css';
 

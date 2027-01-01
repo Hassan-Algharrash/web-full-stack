@@ -1,7 +1,7 @@
 import Comic from '../components/Comic';
 import AddComicForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getComics, addComic, deleteComic, updateComic } from "../api/tasky-api";
+import { getComics, addComic, deleteComic, updateComic } from "../api/comic-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 

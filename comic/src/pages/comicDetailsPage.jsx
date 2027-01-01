@@ -2,7 +2,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router';
-import { getComic } from '../api/tasky-api';
+import { getComic } from '../api/comic-api';
 
 function ComicDetailsPage() {
     const { id } = useParams();
