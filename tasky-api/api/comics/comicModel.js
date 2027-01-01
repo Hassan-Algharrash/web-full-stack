@@ -16,5 +16,11 @@ const ComicSchema = new Schema({
     }
 });
 
+const yearValidator = (year) => {
+  return year >= 1900 && year <= new Date().getFullYear();
+};
+
+ComicSchema.path("releaseYear").validate(yearValidator);
+
 
 export default mongoose.model('Comic', ComicSchema);
