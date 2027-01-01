@@ -9,6 +9,17 @@ export const getComics = async () => {
     return response.json();
 };
 
+export const getComic = async (id) => {
+    const response = await fetch(
+        `http://localhost:8080/api/comics/${id}`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return response.json();
+};
+
 export const addComic = async(data) => {
     const res = await fetch(
         `http://localhost:8080/api/comics`,

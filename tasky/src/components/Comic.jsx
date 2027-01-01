@@ -7,6 +7,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
+import { Link } from "react-router";
 
 const Comic = (props) => {
 
@@ -94,6 +95,16 @@ const Comic = (props) => {
                         onClick={props.markRead}
                     >
                         {props.read ? 'Unread' : 'Read'}
+                    </Button>
+
+                    <Button
+                        variant="contained"
+                        size="small"
+                        color="primary"
+                        component={Link}
+                        to={'/comics/' + props.id}
+                    >
+                        Details
                     </Button>
 
                     <Button

@@ -7,6 +7,7 @@ import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
+import ComicDetailsPage from "./pages/comicDetailsPage.jsx";
 import './App.css';
 
 const App = () => {
@@ -21,6 +22,7 @@ const App = () => {
           <Route path="/profile" element={< ProfilePage />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/comics" element={< ComicsPage />} />
+            <Route path="/comics/:id" element={< ComicDetailsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>

@@ -91,6 +91,7 @@ function ComicsPage() {
         >
           {comicState.comics.map((comic, index) => (
             <Comic
+              id={comic._id}
               title={comic.title}
               issueNumber={comic.issueNumber}
               publisher={comic.publisher}
