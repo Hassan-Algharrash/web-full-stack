@@ -18,14 +18,14 @@ const Comic = (props) => {
         >
             <Card
                 sx={{
-                    backgroundColor: props.read ? 'lightgrey' : 'lightblue',
+                    backgroundColor: props.read ? '#151515' : '#1769AA',
                     padding: '20px'
                 }}
             >
                 <CardHeader
                     title={props.title}
                     sx={{
-                        backgroundColor: 'white',
+                        backgroundColor: '#ED2939',
                         borderRadius: '3px',
                         padding: '20px',
                         textAlign: 'center'
